@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAPA DOMINANTE</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+<style>
+
+body{
+margin:0;
+font-family:'Montserrat', sans-serif;
+background:#0D0D0D;
+color:white;
+overflow-x:hidden;
+}
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:linear-gradient(135deg,#FF1E1E,#8B0000);
+animation:fadeIn 2s ease-in-out;
+}
+
+h1{
+font-size:50px;
+margin:0;
+}
+
+.subtitle{
+margin-top:20px;
+font-size:20px;
+max-width:600px;
+}
+
+.btn{
+margin-top:30px;
+padding:15px 35px;
+background:#FFD000;
+color:black;
+font-weight:bold;
+border:none;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.1);
+}
+
+.section{
+padding:60px 20px;
+text-align:center;
+}
+
+.card{
+background:#1a1a1a;
+margin:20px auto;
+padding:25px;
+max-width:600px;
+border-radius:10px;
+opacity:0;
+transform:translateY(30px);
+transition:1s;
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.counter{
+font-size:40px;
+color:#FFD000;
+}
+
+.testimonial{
+background:#111;
+margin:20px auto;
+padding:20px;
+max-width:500px;
+border-left:4px solid #FF1E1E;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+footer{
+padding:20px;
+background:#111;
+font-size:14px;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+<h1>CAPA DOMINANTE™</h1>
+<p class="subtitle">O método que ensina você a configurar sua sensibilidade da forma certa e subir capa com consistência.</p>
+<button class="btn" onclick="window.location.href='SEU_LINK_AQUI'">QUERO DOMINAR AGORA</button>
+</div>
+
+<div class="section">
+<h2>O que você vai receber:</h2>
+
+<div class="card">✔ Método completo de ajuste de sensibilidade</div>
+<div class="card">✔ Treino prático de 7 dias</div>
+<div class="card">✔ Configuração otimizada para Android e iPhone</div>
+<div class="card">✔ Técnicas de puxada controlada</div>
+
+</div>
+
+<div class="section">
+<h2>🔥 Mais de <span class="counter" id="counter">0</span> jogadores já adquiriram</h2>
+</div>
+
+<div class="section">
+<h2>Depoimentos</h2>
+
+<div class="testimonial">
+"Depois que ajustei do jeito certo, comecei a subir capa direto." – Lucas
+</div>
+
+<div class="testimonial">
+"Melhor investimento que fiz no jogo." – Rafael
+</div>
+
+</div>
+
+<footer>
+© 2026 CAPA DOMINANTE - Todos os direitos reservados
+</footer>
+
+<script>
+
+let cards = document.querySelectorAll('.card');
+window.addEventListener('scroll',()=>{
+cards.forEach(card=>{
+let position = card.getBoundingClientRect().top;
+let screen = window.innerHeight;
+if(position < screen - 100){
+card.classList.add('show');
+}
+});
+});
+
+let count = 0;
+let target = 347;
+let counter = document.getElementById("counter");
+
+let interval = setInterval(()=>{
+count++;
+counter.innerText = count;
+if(count >= target){
+clearInterval(interval);
+}
+},5);
+
+</script>
+
+</body>
+</html>
